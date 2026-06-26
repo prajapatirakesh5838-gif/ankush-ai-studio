@@ -1,0 +1,17 @@
+body{
+  margin:0;
+  padding:0;
+  background:#06060c;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.glassmorphism{
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+html{
+  scroll-behavior:smooth;
+}
