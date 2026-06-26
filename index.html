@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankush AI Studio | Premium Creative Portfolio</title>
+    <meta name="description" content="Premium creative digital agency by Ankush Prajapati offering professional AI image generation, photo editing, video editing, and graphic design." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'luxury-black': '#06060c',
+              'neon-purple': '#a855f7',
+              'neon-blue': '#3b82f6',
+              'neon-pink': '#ec4899',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-luxury-black text-gray-100 font-sans antialiased transition-colors duration-300">
+    <!-- Loader -->
+    <div id="loader" class="fixed inset-0 z-50 flex items-center justify-center bg-luxury-black transition-opacity duration-500">
+      <div class="relative flex flex-col items-center">
+        <div class="h-16 w-16 animate-spin rounded-full border-4 border-neon-blue border-t-neon-purple"></div>
+        <p class="mt-4 font-display text-lg font-medium tracking-widest text-neon-purple animate-pulse">ANKUSH AI STUDIO</p>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed right-4 top-20 z-50 flex flex-col gap-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed left-0 right-0 top-0 z-40 bg-luxury-black/80 backdrop-blur-md border-b border-white/5">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2" id="nav-logo">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-neon-purple to-neon-blue shadow-lg shadow-neon-purple/20">
+            <i data-lucide="zap" class="h-6 w-6 text-white"></i>
+          </div>
+          <div>
+            <span class="font-display text-xl font-bold tracking-tight text-white block leading-none">Ankush</span>
+            <span class="block text-[10px] font-mono tracking-widest text-neon-blue uppercase mt-1">AI Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation & Actions -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">About</a>
+          <a href="#services" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Services</a>
+          <a href="#portfolio" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Portfolio</a>
+          <a href="#pricing" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Pricing</a>
+          <a href="#order" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Order</a>
+          <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">FAQ</a>
+          <a href="#reviews" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Reviews</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <!-- Search Box -->
+          <div class="relative">
+            <input type="text" id="global-search" placeholder="Search service, prompt..." class="w-40 rounded-full bg-white/5 border border-white/10 px-4 py-1.5 pl-9 text-xs text-white focus:outline-none focus:ring-1 focus:ring-neon-purple transition-all focus:w-56" />
+            <i data-lucide="search" class="absolute left-3 top-2.5 h-3.5 w-3.5 text-gray-400"></i>
+          </div>
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="rounded-lg p-2 hover:bg-white/5 text-gray-300 hover:text-white transition-colors" title="Toggle Theme">
+            <i data-lucide="sun" id="sun-icon" class="h-5 w-5 hidden"></i>
+            <i data-lucide="moon" id="moon-icon" class="h-5 w-5"></i>
+          </button>
+          <!-- Dashboard Quick Toggle -->
+          <button onclick="toggleAdminDashboard()" class="rounded-lg p-2 hover:bg-white/5 text-gray-400 hover:text-neon-blue transition-colors" title="Admin Panel" id="admin-toggle-btn">
+            <i data-lucide="shield" class="h-5 w-5"></i>
+          </button>
+          <a href="#order" class="rounded-full bg-gradient-to-r from-neon-purple to-neon-blue px-5 py-2 text-xs font-semibold text-white transition-transform hover:scale-105 active:scale-95 shadow-md shadow-neon-purple/20">Order Now</a>
+        </div>
+
+        <!-- Mobile Header Actions -->
+        <div class="flex items-center gap-3 md:hidden">
+          <button id="theme-toggle-mobile" class="rounded-lg p-2 hover:bg-white/5 text-gray-300 hover:text-white transition-colors">
+            <i data-lucide="moon" class="h-5 w-5"></i>
+          </button>
+          <button id="mobile-menu-btn" class="rounded-lg p-2 text-gray-300 hover:bg-white/5 hover:text-white transition-colors" id="btn-mobile-menu">
+            <i data-lucide="menu" class="h-6 w-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden border-t border-white/5 bg-luxury-black px-4 py-4 md:hidden">
+        <div class="flex flex-col gap-4">
+          <a href="#home" class="text-base font-medium text-gray-300 hover:text-white">Home</a>
+          <a href="#about" class="text-base font-medium text-gray-300 hover:text-white">About</a>
+          <a href="#services" class="text-base font-medium text-gray-300 hover:text-white">Services</a>
+          <a href="#portfolio" class="text-base font-medium text-gray-300 hover:text-white">Portfolio</a>
+          <a href="#pricing" class="text-base font-medium text-gray-300 hover:text-white">Pricing</a>
+          <a href="#order" class="text-base font-medium text-gray-300 hover:text-white">Order</a>
+          <a href="#faq" class="text-base font-medium text-gray-300 hover:text-white">FAQ</a>
+          <a href="#reviews" class="text-base font-medium text-gray-300 hover:text-white">Reviews</a>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <button onclick="toggleAdminDashboard()" class="flex items-center gap-2 text-sm text-gray-400 hover:text-neon-blue">
+              <i data-lucide="shield" class="h-4 w-4"></i> Admin Panel
+            </button>
+            <a href="#order" class="rounded-full bg-gradient-to-r from-neon-purple to-neon-blue px-6 py-2 text-center text-xs font-semibold text-white shadow-md">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-20">
+      <!-- Ambient Lights -->
+      <div class="absolute top-1/4 left-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon-purple/10 blur-[120px]"></div>
+      <div class="absolute bottom-1/4 right-1/4 h-96 w-96 translate-x-1/2 translate-y-1/2 rounded-full bg-neon-blue/10 blur-[120px]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+
+      <div class="relative z-10 mx-auto max-w-5xl text-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-1.5 text-xs font-medium text-neon-blue border border-white/10 mb-6 backdrop-blur-md">
+          <span class="flex h-2 w-2 rounded-full bg-neon-purple animate-pulse"></span>
+          Next-Gen Visual Agency
+        </span>
+
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">
+          Ankush AI Studio <br />
+          <span class="bg-gradient-to-r from-neon-purple via-neon-pink to-neon-blue bg-clip-text text-transparent">Creative Digital Powerhouse</span>
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-3xl text-base text-gray-300 sm:text-lg md:text-xl">
+          Leading-edge AI Image Generation, Professional Photo/Video Editing, Dynamic Graphic Art, Viral Thumbnails, and Elite Prompt Engineering.
+        </p>
+
+        <!-- Dynamic Typing Animation -->
+        <div class="mt-4 h-6 font-mono text-xs text-neon-blue uppercase tracking-widest">
+          <span id="typing-text"></span><span class="animate-ping">|</span>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#order" class="w-full sm:w-auto rounded-full bg-gradient-to-r from-neon-purple to-neon-blue px-8 py-4 text-sm font-semibold text-white transition-all hover:scale-105 shadow-lg shadow-neon-purple/25 flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="h-4 w-4"></i> Get Started
+          </a>
+          <a href="https://wa.me/917565673528" target="_blank" class="w-full sm:w-auto rounded-full bg-white/5 border border-white/10 px-8 py-4 text-sm font-semibold text-gray-200 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="phone-call" class="h-4 w-4 text-green-400"></i> WhatsApp Chat
+          </a>
+          <a href="#portfolio" class="w-full sm:w-auto rounded-full bg-white/5 border border-white/10 px-8 py-4 text-sm font-semibold text-gray-200 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="image" class="h-4 w-4"></i> Portfolio
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 border-y border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <!-- Left Content -->
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest text-neon-blue uppercase">Creative Director</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Meet Ankush Prajapati
+            </h2>
+            <p class="mt-6 text-gray-300 leading-relaxed text-sm sm:text-base">
+              Welcome to <strong>Ankush AI Studio</strong>. Based in the beautiful surroundings of <strong>Village Padra, Post Under, Tehsil Gopalpur, Madhya Pradesh, India</strong>, I am a digital creator specializing in combining machine-learning generative models with high-end manual retouching techniques.
+            </p>
+            <p class="mt-4 text-gray-300 leading-relaxed text-sm sm:text-base">
+              Whether you need complex custom graphic assets, state-of-the-art AI prompts, or high-converting YouTube thumbnails, I deliver top-tier outputs on record timelines. I consult fluently in both <strong>Hindi (हिंदी)</strong> and <strong>English</strong>.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <div class="flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5">
+                <i data-lucide="map-pin" class="h-5 w-5 text-neon-blue"></i>
+                <span class="text-xs text-gray-300">Madhya Pradesh, India</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5">
+                <i data-lucide="languages" class="h-5 w-5 text-neon-purple"></i>
+                <span class="text-xs text-gray-300">Hindi & English</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Grid Info Card -->
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-tr from-neon-purple/20 to-neon-blue/20 blur-2xl rounded-3xl"></div>
+            <div class="relative glassmorphism rounded-3xl p-8 shadow-xl">
+              <div class="flex items-center gap-4 border-b border-white/10 pb-6 mb-6">
+                <div class="h-16 w-16 rounded-full bg-gradient-to-r from-neon-purple to-neon-blue flex items-center justify-center font-display text-2xl font-bold text-white">
+                  AP
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Ankush Prajapati</h3>
+                  <p class="text-xs text-gray-400">Founder & Visual Artist</p>
+                </div>
+              </div>
+
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-2 gap-4">
+                <div class="text-center rounded-2xl bg-white/5 border border-white/10 p-4">
+                  <div class="font-display text-3xl font-extrabold text-neon-blue" id="counter-projects">500+</div>
+                  <div class="mt-1 text-xs text-gray-400">Projects Finished</div>
+                </div>
+                <div class="text-center rounded-2xl bg-white/5 border border-white/10 p-4">
+                  <div class="font-display text-3xl font-extrabold text-neon-purple" id="counter-clients">250+</div>
+                  <div class="mt-1 text-xs text-gray-400">Happy Clients</div>
+                </div>
+                <div class="text-center rounded-2xl bg-white/5 border border-white/10 p-4">
+                  <div class="font-display text-3xl font-extrabold text-neon-purple">99%</div>
+                  <div class="mt-1 text-xs text-gray-400">Success Rate</div>
+                </div>
+                <div class="text-center rounded-2xl bg-white/5 border border-white/10 p-4">
+                  <div class="font-display text-3xl font-extrabold text-neon-blue">4.9/5</div>
+                  <div class="mt-1 text-xs text-gray-400 font-sans font-sans">Avg Reviews</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="font-mono text-xs tracking-widest text-neon-purple uppercase">Our Capabilities</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Stunning Creative Offerings
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-sm text-gray-400">
+            Professional modules crafted with mathematical detail. Pick your service below to begin.
+          </p>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Service Card 1 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-purple/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-purple/10 text-neon-purple mb-6">
+                <i data-lucide="sparkles" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">AI Image Generation</h3>
+              <p class="mt-2 text-xs text-gray-400">Photorealistic characters, scenic renders, concept sketches, and artistic masterpieces.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Midjourney & Stable Diffusion</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Custom aspect ratios</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Cinematic lighting styling</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹50</strong></span>
+              <button onclick="orderService('AI Image Generation', 50)" class="rounded-full bg-white/5 hover:bg-neon-purple hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-blue/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-blue/10 text-neon-blue mb-6">
+                <i data-lucide="sliders" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Photo Editing</h3>
+              <p class="mt-2 text-xs text-gray-400">Expert pixel retouching, background replacements, object isolation, color correction.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Background removal & cleaning</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Face & portrait smoothing</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> High-end HDR enhancements</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹70</strong></span>
+              <button onclick="orderService('Photo Editing', 70)" class="rounded-full bg-white/5 hover:bg-neon-blue hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-purple/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-purple/10 text-neon-purple mb-6">
+                <i data-lucide="video" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Video Editing</h3>
+              <p class="mt-2 text-xs text-gray-400">YouTube multi-cam editing, viral Instagram reels, color grading, sound design.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Dynamic titles & animations</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Background music sync</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Speed ramps & slide effects</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹370</strong></span>
+              <button onclick="orderService('Video Editing', 370)" class="rounded-full bg-white/5 hover:bg-neon-purple hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+
+          <!-- Service Card 4 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-blue/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-blue/10 text-neon-blue mb-6">
+                <i data-lucide="palette" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Graphic Design</h3>
+              <p class="mt-2 text-xs text-gray-400">Elegant logo marks, banner advertising, creative layout design, corporate designs.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> High scalability vector format</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Professional brand styling</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Print ready 300 DPI exports</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹150</strong></span>
+              <button onclick="orderService('Graphic Design', 150)" class="rounded-full bg-white/5 hover:bg-neon-blue hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+
+          <!-- Service Card 5 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-purple/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-purple/10 text-neon-purple mb-6">
+                <i data-lucide="image" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Thumbnail Design</h3>
+              <p class="mt-2 text-xs text-gray-400">High click-through-rate visual thumbnails optimized for YouTube algorithm.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Eye-catching title typography</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Character highlights glow</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Dynamic contrast optimization</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹90</strong></span>
+              <button onclick="orderService('Thumbnail Design', 90)" class="rounded-full bg-white/5 hover:bg-neon-purple hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+
+          <!-- Service Card 6 -->
+          <div class="glassmorphism rounded-3xl p-8 relative overflow-hidden group hover:border-neon-blue/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-neon-blue/10 text-neon-blue mb-6">
+                <i data-lucide="terminal" class="h-7 w-7"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">AI Prompt Engineering</h3>
+              <p class="mt-2 text-xs text-gray-400">Optimized negative prompt strings, structured parameters, image ratios guides.</p>
+              <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Tailored Midjourney scripts</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Complex seeds control</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> 100% success-rate prompts</li>
+              </ul>
+            </div>
+            <div class="mt-8 flex items-center justify-between border-t border-white/5 pt-4">
+              <span class="text-xs text-gray-400">Starts at <strong class="text-white text-base">₹70</strong></span>
+              <button onclick="orderService('AI Prompt Engineering', 70)" class="rounded-full bg-white/5 hover:bg-neon-blue hover:text-white border border-white/10 px-4 py-2 text-xs font-semibold text-gray-300 transition-colors">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Slider Section -->
+    <section class="py-16 bg-white/[0.01]">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="font-mono text-xs tracking-widest text-neon-blue uppercase">Interactive Enhancer</span>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white">Precision Editing Slider</h2>
+          <p class="mt-2 text-xs text-gray-400">Drag the central handle to compare raw image quality vs Ankush's final studio finish.</p>
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl aspect-[16/10] select-none group" id="slider-container">
+          <!-- Before Layer -->
+          <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&q=70&w=1200')] bg-cover bg-center">
+            <span class="absolute left-4 top-4 z-20 rounded bg-black/70 px-2.5 py-1 text-xs font-bold text-white uppercase tracking-wider backdrop-blur-sm">Before (Raw Camera)</span>
+          </div>
+          <!-- After Layer -->
+          <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=90&w=1200')] bg-cover bg-center" id="after-layer" style="width: 50%;">
+            <span class="absolute right-4 top-4 z-20 rounded bg-neon-purple px-2.5 py-1 text-xs font-bold text-white uppercase tracking-wider backdrop-blur-sm">After (Ankush Studio Touch)</span>
+          </div>
+          <!-- Handle -->
+          <div class="absolute top-0 bottom-0 w-1 bg-gradient-to-b from-neon-purple to-neon-blue cursor-ew-resize z-30 animate-pulse" id="slider-handle" style="left: 50%;">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white border-2 border-neon-purple shadow-lg flex items-center justify-center text-gray-900 transition-transform">
+              <i data-lucide="chevrons-left-right" class="h-5 w-5 text-neon-purple"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section id="portfolio" class="py-24 border-t border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+          <div>
+            <span class="font-mono text-xs tracking-widest text-neon-purple uppercase">Masterpiece Showcase</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white">Stunning Creative Works</h2>
+          </div>
+          <!-- Tabs Filter -->
+          <div class="mt-6 flex flex-wrap gap-2 md:mt-0" id="portfolio-tabs">
+            <button onclick="filterPortfolio('all')" class="portfolio-tab active rounded-full px-5 py-2 text-xs font-semibold bg-gradient-to-r from-neon-purple to-neon-blue text-white">All Projects</button>
+            <button onclick="filterPortfolio('ai')" class="portfolio-tab rounded-full px-5 py-2 text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:text-white">AI Art</button>
+            <button onclick="filterPortfolio('photo')" class="portfolio-tab rounded-full px-5 py-2 text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:text-white">Photo Editing</button>
+            <button onclick="filterPortfolio('video')" class="portfolio-tab rounded-full px-5 py-2 text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:text-white">Video & Thumbnail</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Cards -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
+          <!-- Card 1 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="ai">
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=600" alt="Cyberpunk Landscape" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-blue">AI Cinematic</span>
+              <h3 class="text-lg font-bold text-white mt-1">Neon Cyberpunk Sanctum</h3>
+              <p class="text-xs text-gray-300 mt-1">Midjourney generation detailed with complex post-color grade adjustments.</p>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="photo">
+            <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&q=80&w=600" alt="Aesthetic Sunset" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-purple">Photo Restoration</span>
+              <h3 class="text-lg font-bold text-white mt-1">Ethereal Sunset Glow</h3>
+              <p class="text-xs text-gray-300 mt-1">High fidelity HDR grading, shadow mapping, and clarity improvements.</p>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="video">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600" alt="Clickable YouTube Thumbnail" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-pink">YouTube Design</span>
+              <h3 class="text-lg font-bold text-white mt-1">Viral Tech Guide Cover</h3>
+              <p class="text-xs text-gray-300 mt-1">High-contrast background isolation and typography engineered for CTR.</p>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="ai">
+            <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&q=80&w=600" alt="Cosmic Landscape" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-blue">AI Fantasy</span>
+              <h3 class="text-lg font-bold text-white mt-1">Celestial Cosmic Sanctuary</h3>
+              <p class="text-xs text-gray-300 mt-1">Rich deep space illustration drawn with precise negative prompt guidelines.</p>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="photo">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=600" alt="Product Layout" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-purple">Object Isolation</span>
+              <h3 class="text-lg font-bold text-white mt-1">Luxury Fragrance Poster</h3>
+              <p class="text-xs text-gray-300 mt-1">Impeccable product boundary tracing and realistic drop shadows.</p>
+            </div>
+          </div>
+          <!-- Card 6 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-2xl border border-white/5 shadow-lg aspect-[4/3] bg-luxury-black" data-category="video">
+            <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&q=80&w=600" alt="Instagram Reels Backdrop" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-mono text-neon-pink">Reel Editing</span>
+              <h3 class="text-lg font-bold text-white mt-1">Dynamic Video Content</h3>
+              <p class="text-xs text-gray-300 mt-1">Seamless zooms, fast-paced transitions, and captions designed for retention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Prompt Store -->
+    <section class="py-24 bg-white/[0.01] border-y border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="font-mono text-xs tracking-widest text-neon-blue uppercase">Prompt Engineering Store</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white">Ankush's Top-Tested Prompts</h2>
+          <p class="mt-2 text-sm text-gray-400">Copy pre-tested creative prompt formulas to generate world class visuals.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Prompt 1 -->
+          <div class="glassmorphism rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded bg-neon-purple/10 border border-neon-purple/20 px-2.5 py-1 text-[10px] font-mono text-neon-purple uppercase">Cinematic 3D</span>
+                <span class="text-[10px] font-mono text-gray-400">Success Rate: 99%</span>
+              </div>
+              <p class="text-sm text-gray-200 font-mono italic leading-relaxed" id="prompt-text-1">"A masterpiece dynamic portrait of an ancient robotic priest, intricate gold filigree, deep cosmic obsidian plating, cyberpunk temple setting, glowing neon-purple runes, hyper realistic, Unreal Engine 5 render, volumetric god rays, 8k resolution --ar 16:9"</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-white/5">
+              <span class="text-xs text-green-400 font-mono">Status: Free Copy</span>
+              <button onclick="copyPrompt('prompt-text-1')" class="rounded-full bg-neon-purple/10 hover:bg-neon-purple text-white hover:text-white border border-neon-purple/20 px-4 py-2 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i> Copy Prompt
+              </button>
+            </div>
+          </div>
+          <!-- Prompt 2 -->
+          <div class="glassmorphism rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded bg-neon-blue/10 border border-neon-blue/20 px-2.5 py-1 text-[10px] font-mono text-neon-blue uppercase">Ultra Realism</span>
+                <span class="text-[10px] font-mono text-gray-400">Success Rate: 97%</span>
+              </div>
+              <p class="text-sm text-gray-200 font-mono italic leading-relaxed" id="prompt-text-2">"Extreme close-up shot of an explorer's weathered face, reflection of a glowing galaxy portal in her glass helmet visor, rain droplets on surface, high-end photography, cinematic lighting, dramatic shadows, warm cinematic teal-and-orange tone, 8k, f/1.4"</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-white/5">
+              <span class="text-xs text-green-400 font-mono">Status: Free Copy</span>
+              <button onclick="copyPrompt('prompt-text-2')" class="rounded-full bg-neon-blue/10 hover:bg-neon-blue text-white hover:text-white border border-neon-blue/20 px-4 py-2 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i> Copy Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="font-mono text-xs tracking-widest text-neon-purple uppercase">Fair Investment</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white">Transparent Pricing</h2>
+          <p class="mt-2 text-sm text-gray-400">Flexible pricing plans. Complete digital fulfillment for every client.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Package 1 -->
+          <div class="glassmorphism rounded-3xl p-8 relative flex flex-col justify-between group hover:border-neon-blue/30 transition-all">
+            <div>
+              <span class="text-sm font-semibold text-neon-blue">Basic AI Generation</span>
+              <div class="mt-4 flex items-baseline">
+                <span class="font-display text-4xl font-extrabold text-white">₹50</span>
+                <span class="ml-1 text-sm text-gray-400">/ design</span>
+              </div>
+              <p class="mt-4 text-xs text-gray-400">Perfect for initial aesthetic visualization, prompts ideas or simple characters.</p>
+              <ul class="mt-6 space-y-3 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> High Resolution Visuals</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Custom prompt parameters</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> 1 Revision limit</li>
+              </ul>
+            </div>
+            <button onclick="orderService('AI Image Generation', 50)" class="mt-8 w-full rounded-full bg-white/5 hover:bg-neon-blue border border-white/10 hover:border-neon-blue py-2.5 text-xs font-semibold text-white transition-colors">Select Plan</button>
+          </div>
+
+          <!-- Package 2 (Popular) -->
+          <div class="glassmorphism rounded-3xl p-8 relative flex flex-col justify-between border-neon-purple bg-gradient-to-b from-neon-purple/5 to-transparent group hover:border-neon-purple/50 transition-all">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-neon-purple px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">Most Booked</span>
+            <div>
+              <span class="text-sm font-semibold text-neon-purple">Creative Combo Pack</span>
+              <div class="mt-4 flex items-baseline">
+                <span class="font-display text-4xl font-extrabold text-white">₹70</span>
+                <span class="ml-1 text-sm text-gray-400">/ project</span>
+              </div>
+              <p class="mt-4 text-xs text-gray-400">Combines top-tier AI outputs with manual fine-art Photoshop styling edits.</p>
+              <ul class="mt-6 space-y-3 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Custom prompt design</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Background clearing extraction</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> Retouching lighting fix</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-purple"></i> 3 Revision cycles</li>
+              </ul>
+            </div>
+            <button onclick="orderService('Photo Editing', 70)" class="mt-8 w-full rounded-full bg-gradient-to-r from-neon-purple to-neon-blue py-2.5 text-xs font-semibold text-white transition-transform hover:scale-105 shadow shadow-neon-purple/20">Select Plan</button>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="glassmorphism rounded-3xl p-8 relative flex flex-col justify-between group hover:border-neon-blue/30 transition-all">
+            <div>
+              <span class="text-sm font-semibold text-neon-blue">Elite Video & Custom</span>
+              <div class="mt-4 flex items-baseline">
+                <span class="font-display text-4xl font-extrabold text-white">₹370</span>
+                <span class="ml-1 text-sm text-gray-400">/ project</span>
+              </div>
+              <p class="mt-4 text-xs text-gray-400">High engagement cinematic edits, YouTube layouts or custom design bundles.</p>
+              <ul class="mt-6 space-y-3 text-xs text-gray-300">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Full multi-layer audio design</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> High click-through CTR thumbnail</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-neon-blue"></i> Unlimited object removals</li>
+              </ul>
+            </div>
+            <button onclick="orderService('Video Editing', 370)" class="mt-8 w-full rounded-full bg-white/5 hover:bg-neon-blue border border-white/10 hover:border-neon-blue py-2.5 text-xs font-semibold text-white transition-colors">Select Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secure Interactive Order Form -->
+    <section id="order" class="py-24 bg-white/[0.01] border-t border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <!-- Left: Order Form -->
+          <div class="glassmorphism rounded-3xl p-8 shadow-xl">
+            <span class="font-mono text-xs tracking-widest text-neon-blue uppercase">Dynamic Wizard</span>
+            <h2 class="mt-2 font-display text-2xl font-bold text-white">Secure Order Placement</h2>
+
+            <form id="order-wizard-form" class="mt-8 space-y-5" onsubmit="handleOrderSubmission(event)">
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Your Name</label>
+                <input type="text" id="order-name" required placeholder="Enter full name" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">WhatsApp Number</label>
+                  <input type="tel" id="order-whatsapp" required placeholder="e.g. +91 75656 73528" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Email (Optional)</label>
+                  <input type="email" id="order-email" placeholder="client@example.com" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Service Needed</label>
+                  <select id="order-service" onchange="calculatePriceAndQR()" class="w-full rounded-xl bg-luxury-black border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue">
+                    <option value="AI Image Generation">AI Image Generation (₹50)</option>
+                    <option value="Photo Editing">Photo Editing (₹70)</option>
+                    <option value="Video Editing">Video Editing (₹370)</option>
+                    <option value="Graphic Design" selected>Graphic Design (₹150)</option>
+                    <option value="Thumbnail Design">Thumbnail Design (₹90)</option>
+                    <option value="AI Prompt Engineering">AI Prompt Engineering (₹70)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Delivery Speed</label>
+                  <select id="order-speed" class="w-full rounded-xl bg-luxury-black border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue">
+                    <option value="Standard">Standard (24-48 Hours)</option>
+                    <option value="Express">Express (Under 12 Hours)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Creative Instructions</label>
+                <textarea id="order-requirements" required rows="3" placeholder="Describe layout specifics, resolution desires, prompt keywords..." class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-neon-blue"></textarea>
+              </div>
+
+              <!-- Upload reference -->
+              <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Reference Image File</label>
+                <div id="drop-zone" class="border-2 border-dashed border-white/10 rounded-2xl p-6 text-center hover:border-neon-blue transition-colors cursor-pointer relative">
+                  <input type="file" id="order-file" class="hidden" accept="image/*" />
+                  <i data-lucide="cloud-upload" class="h-8 w-8 mx-auto text-neon-blue mb-2"></i>
+                  <p class="text-xs text-gray-400 font-sans">Drag & drop files or click to browse reference graphics</p>
+                  <div id="file-badge" class="hidden mt-3 inline-flex items-center gap-1.5 rounded-full bg-neon-blue/10 border border-neon-blue/20 px-3 py-1 text-[11px] text-neon-blue font-mono">
+                    <i data-lucide="check" class="h-3 w-3"></i>
+                    <span id="file-name-label">image.jpg</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full rounded-full bg-gradient-to-r from-neon-purple to-neon-blue py-4 text-center text-sm font-semibold text-white transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-neon-purple/20">
+                Submit Order Details
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Interactive Live UPI QR Payment & Stepper Tracker -->
+          <div class="flex flex-col gap-8">
+            <!-- Payment Area -->
+            <div class="glassmorphism rounded-3xl p-8 relative flex flex-col items-center justify-center text-center shadow-xl">
+              <div class="absolute top-4 right-4 rounded-full bg-green-500/10 border border-green-500/20 px-3 py-1 text-[10px] font-bold text-green-400 uppercase tracking-wider">UPI Secured</div>
+              <span class="font-mono text-xs tracking-widest text-neon-purple uppercase">Instant Payment Setup</span>
+              <h3 class="mt-2 font-display text-xl font-bold text-white">Scan to Pay Ankush Prajapati</h3>
+
+              <div class="my-6 relative rounded-2xl bg-white p-4 shadow-xl border border-white/10 flex items-center justify-center">
+                <!-- Direct QR Code Server API -->
+                <img id="upi-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=7565673528@upi&pn=Ankush%20Prajapati&am=150&tn=Graphic%20Design" alt="Secure Payment QR Code" class="h-44 w-44" />
+              </div>
+
+              <!-- Price breakdown -->
+              <div class="w-full border-t border-white/5 pt-4">
+                <div class="flex items-center justify-between text-sm mb-2">
+                  <span class="text-gray-400">Total Price:</span>
+                  <span class="font-display text-xl font-extrabold text-neon-blue" id="order-total-price">₹150</span>
+                </div>
+                <p class="text-[10px] text-gray-500 leading-relaxed font-sans">Payment handled securely to Official VPA (<strong>7565673528@upi</strong>). After submitting your order and paying, you will receive confirmation immediately via WhatsApp.</p>
+              </div>
+            </div>
+
+            <!-- Stepper Order Tracker -->
+            <div class="glassmorphism rounded-3xl p-8 shadow-xl">
+              <span class="font-mono text-xs tracking-widest text-neon-blue uppercase">Live Status Tracking</span>
+              <h3 class="mt-2 font-display text-lg font-bold text-white">Order Progress Tracker</h3>
+              
+              <div class="mt-6 flex gap-2">
+                <input type="text" id="track-id-input" placeholder="e.g. PF-4927" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-neon-blue font-mono" />
+                <button onclick="trackOrder()" class="rounded-xl bg-neon-blue hover:bg-neon-blue/80 px-4 py-2.5 text-xs font-semibold text-white transition-colors">Track</button>
+              </div>
+
+              <!-- Live Stepper Graphic -->
+              <div id="tracking-stepper" class="hidden mt-8 border-t border-white/5 pt-6 animate-fadeIn">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs text-gray-400">Tracking Code: <strong class="text-white font-mono" id="track-id-label">PF-0000</strong></span>
+                  <span class="rounded bg-neon-blue/10 border border-neon-blue/20 px-2.5 py-0.5 text-[10px] font-mono text-neon-blue uppercase" id="track-status-badge">Processing</span>
+                </div>
+
+                <!-- Horizontal Stepper -->
+                <div class="relative flex items-center justify-between mt-6">
+                  <!-- Stepper Line Behind -->
+                  <div class="absolute left-0 right-0 h-0.5 bg-gray-700 top-1/2 -translate-y-1/2 z-0"></div>
+                  <!-- Steps -->
+                  <div class="relative z-10 text-center">
+                    <div id="step-1" class="mx-auto h-7 w-7 rounded-full bg-neon-blue flex items-center justify-center text-xs font-bold text-white">1</div>
+                    <span class="block text-[9px] text-gray-400 mt-1 font-sans">Received</span>
+                  </div>
+                  <div class="relative z-10 text-center">
+                    <div id="step-2" class="mx-auto h-7 w-7 rounded-full bg-gray-700 flex items-center justify-center text-xs font-bold text-white">2</div>
+                    <span class="block text-[9px] text-gray-400 mt-1 font-sans">Paid</span>
+                  </div>
+                  <div class="relative z-10 text-center">
+                    <div id="step-3" class="mx-auto h-7 w-7 rounded-full bg-gray-700 flex items-center justify-center text-xs font-bold text-white">3</div>
+                    <span class="block text-[9px] text-gray-400 mt-1 font-sans">Editing</span>
+                  </div>
+                  <div class="relative z-10 text-center">
+                    <div id="step-4" class="mx-auto h-7 w-7 rounded-full bg-gray-700 flex items-center justify-center text-xs font-bold text-white">4</div>
+                    <span class="block text-[9px] text-gray-400 mt-1 font-sans">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-24 border-y border-white/5 bg-white/[0.01]">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="font-mono text-xs tracking-widest text-neon-blue uppercase">Help Center</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white font-sans">Common Questions</h2>
+        </div>
+
+        <div class="space-y-4" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="glassmorphism rounded-2xl overflow-hidden transition-all duration-300">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white focus:outline-none">
+              <span>Where is Ankush AI Studio located?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-gray-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-6 pb-5 text-xs text-gray-400 font-sans leading-relaxed">
+              We are headquartered at Village Padra, Post Under, Tehsil Gopalpur, Madhya Pradesh, India.
+            </div>
+          </div>
+          <!-- FAQ 2 -->
+          <div class="glassmorphism rounded-2xl overflow-hidden transition-all duration-300">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white focus:outline-none">
+              <span>In what languages can I communicate with Ankush?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-gray-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-6 pb-5 text-xs text-gray-400 font-sans leading-relaxed">
+              Ankush Prajapati is completely fluent in both Hindi (हिंदी) and English, making the planning and execution of your projects seamless.
+            </div>
+          </div>
+          <!-- FAQ 3 -->
+          <div class="glassmorphism rounded-2xl overflow-hidden transition-all duration-300">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white focus:outline-none">
+              <span>How fast will my order be delivered?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-gray-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-6 pb-5 text-xs text-gray-400 font-sans leading-relaxed">
+              Standard delivery takes 24 to 48 hours. If you select "Express Delivery" in the wizard, we prioritize your project and return the final files in under 12 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="font-mono text-xs tracking-widest text-neon-purple uppercase">Client Validation</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white">Client Feedback</h2>
+          <p class="mt-2 text-sm text-gray-400">Read verified experiences from our dynamic global client base.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="reviews-list">
+          <!-- Card 1 -->
+          <div class="glassmorphism rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-xs text-gray-300 italic">"Ankush designed stellar thumbnails for my gaming channel. Our click-through-rates instantly spiked by 14%. The absolute best service!"</p>
+            <div class="flex items-center gap-3 mt-4 border-t border-white/5 pt-4">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-r from-neon-purple to-neon-blue flex items-center justify-center font-display text-xs font-bold text-white">VS</div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Vikram Sharma</h4>
+                <p class="text-[10px] text-gray-500 font-sans">Tech Content Creator</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="glassmorphism rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-xs text-gray-300 italic">"The AI Image with manual fine-art background removals are precise. Perfect hair-edge separation, crystal clear transparency outputs."</p>
+            <div class="flex items-center gap-3 mt-4 border-t border-white/5 pt-4">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-r from-neon-purple to-neon-blue flex items-center justify-center font-display text-xs font-bold text-white">NP</div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Neha Patel</h4>
+                <p class="text-[10px] text-gray-500 font-sans">E-Commerce Merchant</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="glassmorphism rounded-2xl p-6 flex flex-col justify-between">
+            <p class="text-xs text-gray-300 italic">"Delivered a stunning conceptual fantasy backdrop for my banner within 10 hours of order. The UPI tracking system was super easy to use!"</p>
+            <div class="flex items-center gap-3 mt-4 border-t border-white/5 pt-4">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-r from-neon-purple to-neon-blue flex items-center justify-center font-display text-xs font-bold text-white">AR</div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Aarav Roy</h4>
+                <p class="text-[10px] text-gray-500 font-sans font-sans">Creative Designer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Feedback Form -->
+        <div class="mt-12 max-w-lg mx-auto glassmorphism rounded-3xl p-6 border border-white/10">
+          <h4 class="font-display text-base font-bold text-white mb-4 text-center">Post Your Live Review</h4>
+          <form id="review-submission-form" onsubmit="handleReviewSubmission(event)" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <input type="text" id="review-name" required placeholder="Name" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none" />
+              <input type="text" id="review-role" required placeholder="Role / Channel Name" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none" />
+            </div>
+            <textarea id="review-comment" required rows="2.5" placeholder="Write your review experience here..." class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none"></textarea>
+            <button type="submit" class="w-full rounded-full bg-neon-purple hover:bg-neon-purple/80 py-2.5 text-center text-xs font-semibold text-white transition-colors">Post Review Live</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secure Admin Panel Queue View -->
+    <section id="admin-dashboard-panel" class="hidden py-24 border-t border-white/5 bg-luxury-black/90">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between border-b border-white/10 pb-6 mb-8">
+          <div>
+            <span class="font-mono text-xs text-neon-blue uppercase">Studio Central Terminal</span>
+            <h2 class="font-display text-2xl font-bold text-white">Ankush's Order Queue Terminal</h2>
+          </div>
+          <button onclick="toggleAdminDashboard()" class="rounded-lg bg-white/5 hover:bg-red-500/10 hover:text-red-400 p-2 border border-white/10 hover:border-red-500/20 text-gray-400">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <!-- Terminal Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <div class="glassmorphism rounded-2xl p-5 border border-white/10">
+            <div class="text-xs text-gray-400 font-mono">Total Active Earnings</div>
+            <div class="font-display text-2xl font-bold text-green-400 mt-1" id="admin-sales-total">₹290</div>
+          </div>
+          <div class="glassmorphism rounded-2xl p-5 border border-white/10">
+            <div class="text-xs text-gray-400 font-mono">Bookings Active Count</div>
+            <div class="font-display text-2xl font-bold text-neon-blue mt-1" id="admin-bookings-total">3</div>
+          </div>
+          <div class="glassmorphism rounded-2xl p-5 border border-white/10">
+            <div class="text-xs text-gray-400 font-mono">Current Server Status</div>
+            <div class="font-display text-sm font-semibold text-neon-purple mt-2 flex items-center gap-1.5 font-mono">
+              <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span> ONLINE (SECURE)
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="glassmorphism rounded-2xl overflow-hidden border border-white/10">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-white/5 border-b border-white/10 text-gray-300 font-mono font-semibold font-sans">
+                  <th class="py-3 px-4">Order ID</th>
+                  <th class="py-3 px-4">Client Name</th>
+                  <th class="py-3 px-4">Service Chosen</th>
+                  <th class="py-3 px-4">Instructions Brief</th>
+                  <th class="py-3 px-4">Budget</th>
+                  <th class="py-3 px-4 text-center">Status Action Override</th>
+                </tr>
+              </thead>
+              <tbody id="admin-order-queue" class="divide-y divide-white/5 text-gray-200">
+                <!-- Javascript will render initial list here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="border-t border-white/5 bg-luxury-black/90 py-12 relative">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="font-display text-lg font-bold text-white">Ankush AI Studio</span>
+          <p class="text-[11px] text-gray-400 mt-1 font-sans">Village Padra, Post Under, Tehsil Gopalpur, Madhya Pradesh, India.</p>
+        </div>
+        <p class="text-[11px] text-gray-500 font-mono">&copy; 2026 Ankush AI Studio. Powered by Ankush Prajapati.</p>
+        
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/917565673528" target="_blank" class="h-9 w-9 rounded-full bg-white/5 hover:bg-green-500/10 text-gray-300 hover:text-green-400 border border-white/10 flex items-center justify-center transition-colors">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+          </a>
+          <button onclick="scrollToTop()" id="scroll-top-btn" class="h-9 w-9 rounded-full bg-neon-blue hover:bg-neon-blue/80 text-white flex items-center justify-center transition-all shadow shadow-neon-blue/20">
+            <i data-lucide="arrow-up" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Chatbot Assistant Drawer -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+      <!-- Chatbox Frame -->
+      <div id="chat-window" class="hidden w-80 h-96 rounded-2xl glassmorphism border border-white/10 shadow-2xl flex flex-col overflow-hidden animate-fadeIn mb-2">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-neon-purple to-neon-blue px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center">
+              <i data-lucide="bot" class="h-3.5 w-3.5 text-white animate-bounce"></i>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-white">ForgeBot Assistant</h4>
+              <p class="text-[9px] text-white/75 font-mono">Online</p>
+            </div>
+          </div>
+          <button onclick="toggleChatWindow()" class="text-white/80 hover:text-white">
+            <i data-lucide="minus" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <!-- Stream -->
+        <div id="chat-stream" class="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col text-[11px] font-sans">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 max-w-[85%] text-gray-200">
+            Hey there! I am ForgeBot, the creative companion at Ankush AI Studio. Ask me about our prices, services, or how to contact Ankush Prajapati.
+          </div>
+        </div>
+        <!-- Input -->
+        <div class="p-3 border-t border-white/5 flex gap-2">
+          <input type="text" id="chat-user-input" onkeydown="handleChatKeyDown(event)" placeholder="Ask ForgeBot..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+          <button onclick="sendChatMessage()" class="rounded-xl bg-neon-blue hover:bg-neon-blue/85 p-2 text-white"><i data-lucide="send" class="h-3.5 w-3.5"></i></button>
+        </div>
+      </div>
+
+      <!-- Quick WhatsApp & Chat toggler -->
+      <div class="flex gap-2.5">
+        <a href="https://wa.me/917565673528" target="_blank" class="h-12 w-12 rounded-full bg-green-500 text-white shadow-lg shadow-green-500/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Direct WhatsApp Support">
+          <i data-lucide="phone" class="h-5 w-5"></i>
+        </a>
+        <button onclick="toggleChatWindow()" class="h-12 w-12 rounded-full bg-gradient-to-tr from-neon-purple to-neon-blue text-white shadow-lg shadow-neon-purple/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Chat with ForgeBot">
+          <i data-lucide="message-square" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Interactive Script Engine -->
+    <script src="script.js"></script>
+  </body>
+</html>
